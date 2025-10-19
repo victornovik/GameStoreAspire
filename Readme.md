@@ -41,6 +41,17 @@ Add initial migrations to GameStore.Api
 dotnet ef migrations add InitialCreate -o Data\Migrations
 ```
 
+Add Aspire Redis Hosting integration to GameStore.AppHost
+
+```powershell
+dotnet add package Aspire.Hosting.Redis
+```
+
+Add Aspire Redis Client integration to GameStore.Api
+
+```powershell
+dotnet add package Aspire.StackExchange.Redis.DistributedCaching
+```
 
 Run Aspire
 

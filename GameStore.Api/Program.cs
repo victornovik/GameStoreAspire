@@ -10,6 +10,7 @@ builder.Configuration.AddJsonFile("secrets.json", optional: true, reloadOnChange
 
 builder.AddServiceDefaults();
 builder.AddNpgsqlDbContext<GameStoreContext>("GameStore");
+builder.AddRedisDistributedCache("redis");
 
 var app = builder.Build();
 if (app.Environment.IsDevelopment())

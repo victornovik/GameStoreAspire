@@ -1,7 +1,9 @@
+﻿using System.Text.Json;
 using GameStore.Api.Data;
 using GameStore.Api.Dtos;
 using GameStore.Api.Mapping;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Distributed;
 
 namespace GameStore.Api.Endpoints;
 
@@ -24,14 +26,36 @@ public static class GamesEndpoints
             );
 
         // GET /games/1
-        group.MapGet("/{id}", async (int id, GameStoreContext dbContext) =>
-        {
-            var game = await dbContext.Games.FindAsync(id);
-            if (game is null)
-                return Results.NotFound();
+        group.MapGet("/{id}", async (
+                int id,
+                GameStoreContext dbContext,
+                IDistributedCache cache,
+                ILogger<Program> logger) =>
+            {
+                // First look up in Redis cache
+                var cachedJson = await cache.GetStringAsync($"game:{id}");
+                if (cachedJson is not null)
+                    return Results.Ok(JsonSerializer.Deserialize<GameDetailsDto>(cachedJson));
 
-            return Results.Ok(game.ToGameDetailsDto());
-        })
+                logger.LogInformation("💔 Cache miss for game {GameId}", id);
+
+                var game = await dbContext.Games.FindAsync(id);
+                if (game is null)
+                    return Results.NotFound();
+
+                var dto = game.ToGameDetailsDto();
+
+                // Store to Redis cache
+                await cache.SetStringAsync(
+                    key: $"game:{id}",
+                    value: JsonSerializer.Serialize(dto),
+                    options: new DistributedCacheEntryOptions
+                    {
+                        AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5)
+                    });
+
+                return Results.Ok(dto);
+            })
         .WithName(GetGameEndpointName);
 
         // POST /games
