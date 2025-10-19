@@ -1,0 +1,36 @@
+@HostAddress = http://localhost:5041
+
+GET {{HostAddress}}/games
+
+###
+GET {{HostAddress}}/games/1
+
+###
+POST {{HostAddress}}/games
+Content-Type: application/json
+
+{
+    "name": "Street Fighter",
+    "genreId": 1,
+    "price": 9.99,
+    "releaseDate": "1992-09-30"
+}
+
+###
+PUT {{HostAddress}}/games/3
+Content-Type: application/json
+
+{
+    "name": "Street Fighter II Turbo",
+    "genreId": 1,
+    "price": 19.99,
+    "releaseDate": "1991-02-01"
+}
+
+###
+DELETE {{HostAddress}}/games/8
+
+###
+GET {{HostAddress}}/alive
+###
+GET {{HostAddress}}/health

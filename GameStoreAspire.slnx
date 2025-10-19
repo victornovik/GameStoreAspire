@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="Readme.md" />
+  </Folder>
+  <Project Path="GameStore.Api/GameStore.Api.csproj" />
+  <Project Path="GameStore.AppHost/GameStore.AppHost.csproj" Id="897aec68-2406-4699-bdea-254f7e8b8ad4" />
+  <Project Path="GameStore.ServiceDefaults/GameStore.ServiceDefaults.csproj" Id="60d50d62-bf4f-4a2a-8eea-169207153469" />
+</Solution>
